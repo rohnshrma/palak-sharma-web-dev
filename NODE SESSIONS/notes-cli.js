@@ -20,6 +20,7 @@ async function load() {
     throw err;
   }
 }
+
 const save = (notes) => writeFile(FILE, JSON.stringify(notes, null, 2));
 
 const notes = await load();
