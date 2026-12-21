@@ -72,7 +72,7 @@ request.addEventListener("readystatechange", () => {
   //   500 -> Server Error (problem on the server side)
   if (request.readyState === 4 && request.status !== 200) {
     // Showing a simple message so we know that something went wrong.
-    console.log("Failed to fetch joke");
+    console.error("Failed to fetch joke");
   }
 });
 
@@ -82,13 +82,13 @@ request.addEventListener("readystatechange", () => {
 //                   DELETE - remove.)
 //   2nd argument : the address where the request has to go.
 // After this line readyState becomes 1.
-request.open("GET", URL);
+request.open("GET", URL); // READY STATE : 1
 
 // send() actually sends the request to the server.
 // This is asynchronous - JavaScript does not stop and wait here.
 // When the server replies, the readystatechange function written
 // above gets called.
-request.send();
+request.send(); // READY STATE 2
 
 // ORDER OF WRITING : the listener is added first, and after that open()
 // and send() are called. This way the listener is ready before the

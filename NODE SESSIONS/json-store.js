@@ -14,15 +14,9 @@
 //    Sections are numbered 1 to 4, in the order they run.
 // ==========================================================
 
-
-
 // Import the promise-based readFile and writeFile from fs.
 // ("node:" prefix = built-in module)
 import { readFile, writeFile } from "node:fs/promises";
-
-
-
-
 
 // ==========================================================
 //  1. The file name  →  one place to change it
@@ -31,10 +25,6 @@ import { readFile, writeFile } from "node:fs/promises";
 
 // The file where all our leads will be saved.
 const FILE = "leads.json";
-
-
-
-
 
 // ==========================================================
 //  2. loadLeads  →  read the file and give back an array
@@ -49,19 +39,18 @@ const FILE = "leads.json";
 
 // async function, so we can use "await" inside it.
 async function loadLeads() {
-
   // try  →  run the code. If it fails, jump to catch.
   try {
-
     // Read the whole file as text. "await" waits until reading is done.
     const text = await readFile(FILE, "utf8");
+
+    console.log("Raw JSON : ", text);
 
     // JSON.parse: text → array of objects.
     return JSON.parse(text); // text → array of objects
 
-  // catch  →  runs only if something above went wrong.
+    // catch  →  runs only if something above went wrong.
   } catch (err) {
-
     // ENOENT = file not found. First run, so no leads yet. Give an empty list.
     if (err.code === "ENOENT") return []; // no file yet = no leads yet
 
@@ -70,10 +59,6 @@ async function loadLeads() {
     throw err;
   }
 }
-
-
-
-
 
 // ==========================================================
 //  3. saveLeads  →  turn the array into text and save it
@@ -89,15 +74,10 @@ async function loadLeads() {
 
 // async function, so we can await the file write.
 async function saveLeads(leads) {
-
   // null, 2 = pretty print with 2-space indents, so humans can read the file
   // writeFile replaces the old file content with the new text.
   await writeFile(FILE, JSON.stringify(leads, null, 2));
 }
-
-
-
-
 
 // ==========================================================
 //  4. The pattern  →  load, push, save
